@@ -12,3 +12,7 @@ mirrored at `.claude/prompts/`.
 
 Local files that these skills read first and that are specific to this repo: `brand.md`,
 `MOTION.md`, `videos/*/script.md`.
+
+`piper-narrated-reel/` is **not** from that pack — it is a house skill written for this repo,
+covering the Piper voice, the scored bed, the synthesised ambience and the audio checks that
+`videos/barbarik-vox` was built with. Everything else under `.claude/skills/` is upstream and unmodified.
