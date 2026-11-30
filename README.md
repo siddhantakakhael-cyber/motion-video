@@ -57,7 +57,7 @@ AAC 48 kHz stereo track. Rendering costs ~0.7 s per frame — a 57 s reel takes 
 ## Layout
 
 ```
-.claude/skills/    15 skills from charlie947/motion-graphics-skills (MIT), see ATTRIBUTION.md
+.claude/skills/    15 skills from charlie947/motion-graphics-skills (MIT) + piper-narrated-reel, see ATTRIBUTION.md
 brand.md            brand intake
 MOTION.md           the motion contract
 CLAUDE.md           read-first rule for agents
