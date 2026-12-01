@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>क्या हीरो अब भी हीरो है? — Superhero Fail Factory</title>
+    <link rel="stylesheet" href="../../brand/kit.css" />
+    <style>
+      /* ---------- type ---------- */
+      @font-face {
+        font-family: "Noto Deva";
+        src: url("../../assets/fonts/noto-sans-devanagari-devanagari-800-normal.woff2") format("woff2");
+        font-weight: 800;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Noto Deva";
+        src: url("../../assets/fonts/noto-sans-devanagari-devanagari-600-normal.woff2") format("woff2");
+        font-weight: 600;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Inter";
+        src: url("../../assets/fonts/inter-latin-800-normal.woff2") format("woff2");
+        font-weight: 800;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Inter";
+        src: url("../../assets/fonts/inter-latin-600-normal.woff2") format("woff2");
+        font-weight: 600;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Anton";
+        src: url("../../assets/fonts/anton-latin-400-normal.woff2") format("woff2");
+        font-weight: 400;
+        font-display: block;
+      }
+
+      #camera {
+        position: absolute;
+        inset: 0;
+        transform-origin: 50% 50%;
+        will-change: transform;
+      }
+
+      .art {
+        position: absolute;
+        inset: 0;
+        transform-origin: 50% 58%;
+        will-change: transform;
+      }
+
+      /* ---------- comic type ---------- */
+      .copy {
+        position: absolute;
+        left: 86px;
+        right: 86px;
+        z-index: 5;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .deck {
+        display: inline-block;
+        padding: 0 22px 10px;
+        margin: 0 -22px;
+        background: #0a0a0a;
+      }
+
+      .kicker {
+        font: 800 30px/1 Inter, sans-serif;
+        letter-spacing: 6px;
+        color: var(--gold);
+        opacity: 0;
+      }
+
+      .stencil {
+        font: 400 132px/0.9 Anton, sans-serif;
+        letter-spacing: 1px;
+        color: #f5f5f0;
+        opacity: 0;
+        will-change: transform, opacity;
+      }
+      .stencil.gold {
+        color: #d9b757;
+        text-shadow: 0 0 60px rgba(212, 175, 55, 0.25);
+      }
+      .stencil.crimson {
+        color: var(--crimson);
+        text-shadow: 0 0 70px rgba(229, 9, 20, 0.35);
+      }
+      .stencil.sm {
+        font-size: 84px;
+      }
+
+      .sub {
+        font: 600 38px/1.32 Inter, sans-serif;
+        color: rgba(245, 245, 240, 0.72);
+        opacity: 0;
+      }
+      .sub.sm {
+        font-size: 32px;
+      }
+
+      .stamp {
+        display: inline-block;
+        margin-top: 10px;
+        padding: 12px 34px 6px;
+        border: 6px solid var(--crimson);
+        border-radius: 8px;
+        font: 400 84px/1 Anton, sans-serif;
+        letter-spacing: 4px;
+        color: var(--crimson);
+        background: rgba(229, 9, 20, 0.06);
+        box-shadow: 0 0 70px rgba(229, 9, 20, 0.28), inset 0 0 40px rgba(229, 9, 20, 0.12);
+        opacity: 0;
+        will-change: transform, opacity;
+      }
+
+      .num {
+        font: 400 150px/1 Anton, sans-serif;
+        color: var(--gold);
+        opacity: 0;
+      }
+
+      /* ---------- scenes that carry their own copy placement ---------- */
+      #s1 .copy {
+        top: 1120px;
+      }
+      #s2 .copy {
+        top: 1250px;
+      }
+      #s3 .copy {
+        top: 1210px;
+      }
+      #s4 .copy {
+        top: 1330px;
+      }
+      #s5 .copy {
+        top: 236px;
+      }
+      .stamp-slot {
+        position: absolute;
+        top: 1214px;
+        left: 0;
+        right: 0;
+        z-index: 6;
+        display: flex;
+        justify-content: flex-end;
+        padding-right: 96px;
+      }
+      #s5a {
+        font-size: 92px;
+      }
+      #s6 .copy {
+        top: 1370px;
+      }
+      #s6 .stencil {
+        font-size: 100px;
+      }
+      #s7 .copy {
+        top: 1230px;
+      }
+      #s8 .copy {
+        top: 1170px;
+      }
+
+      #s5 .deck {
+        background: rgba(10, 10, 10, 0.86);
+      }
+
+      /* the rank board sits above the copy on the fail card */
+      #s5 .art {
+        z-index: 1;
+      }
+      #s6 .art {
+        z-index: 1;
+      }
+
+      /* ---------- the one crimson hairline in the reel (scene 2) ---------- */
+      .scorch {
+        position: absolute;
+        left: 50%;
+        top: 1560px;
+        height: 4px;
+        width: 0;
+        background: var(--crimson);
+        box-shadow: 0 0 40px rgba(229, 9, 20, 0.6);
+        border-radius: 3px;
+        z-index: 4;
+        will-change: width;
+      }
+
+      /* ---------- cta ---------- */
+      .cta .copy {
+        top: 44%;
+      }
+      .cta .mark {
+        width: 250px;
+        height: 250px;
+        opacity: 0;
+      }
+      .cta .stencil {
+        font-family: "Noto Deva", sans-serif;
+        font-weight: 800;
+        font-size: 92px;
+        line-height: 1.16;
+        letter-spacing: -1px;
+      }
+      .cta .handle {
+        margin-top: 22px;
+        font: 800 40px/1 Inter, sans-serif;
+        letter-spacing: 4px;
+        color: var(--gold);
+        opacity: 0;
+      }
+      .cta .sub {
+        margin-top: 26px;
+        font: 800 26px/1 Inter, sans-serif;
+        letter-spacing: 7px;
+        color: rgba(245, 245, 240, 0.55);
+        opacity: 0;
+      }
+      .cta .pill {
+        margin-top: 44px;
+        padding: 24px 62px 18px;
+        border-radius: 100px;
+        background: var(--crimson);
+        font: 400 54px/1 Anton, sans-serif;
+        letter-spacing: 3px;
+        color: #0a0a0a;
+        box-shadow: 0 0 70px rgba(229, 9, 20, 0.35);
+        opacity: 0;
+        will-change: transform, opacity;
+      }
+      .cta .rule {
+        margin-top: 34px;
+      }
+
+      /* the whole frame gets slammed sideways on the big hits */
+      .impact {
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="stage">
+      <div id="camera">
+        <!-- 01 · the hero nobody called -->
+        <section class="scene" id="s1">
+          <div class="art" id="art1"></div>
+          <div class="copy">
+            <div class="kicker" id="s1k">FACTORY-REJECT HERO</div>
+            <div class="stencil" id="s1a"><span class="deck">A HERO</span></div>
+            <div class="stencil gold" id="s1b"><span class="deck">NOBODY CALLED</span></div>
+            <div class="sub" id="s1s">everyone has one award story</div>
+          </div>
+        </section>
+
+        <!-- 02 · the villain walks in -->
+        <section class="scene" id="s2">
+          <div class="art" id="art2"></div>
+          <div class="scorch" id="scorch"></div>
+          <div class="copy">
+            <div class="kicker" id="s2k">AND THEN…</div>
+            <div class="stencil" id="s2a"><span class="deck">THE VILLAIN</span></div>
+            <div class="stencil gold" id="s2b"><span class="deck">WALKS IN</span></div>
+            <div class="sub" id="s2s">uninvited. unbothered. undefeated.</div>
+          </div>
+        </section>
+
+        <!-- 03 · one punch -->
+        <section class="scene" id="s3">
+          <div class="art" id="art3"></div>
+          <div class="copy">
+            <div class="kicker" id="s3k">ROUND ONE</div>
+            <div class="stencil" id="s3a"><span class="deck">ONE PUNCH</span></div>
+            <div class="sub sm" id="s3s">…and the ground left the chat</div>
+          </div>
+        </section>
+
+        <!-- 04 · the floating head -->
+        <section class="scene" id="s4">
+          <div class="art" id="art4"></div>
+          <div class="copy">
+            <div class="kicker" id="s4k">VILLAIN.EXE</div>
+            <div class="stencil" id="s4a"><span class="deck">FLOATING HEAD</span></div>
+            <div class="stencil gold sm" id="s4b"><span class="deck">IN 3…2…1</span></div>
+            <div class="sub" id="s4s">the body has left the building</div>
+          </div>
+        </section>
+
+        <!-- 05 · rank board -->
+        <section class="scene" id="s5">
+          <div class="art" id="art5"></div>
+          <div class="copy">
+            <div class="kicker" id="s5k">RANKING THE TOP FAILS</div>
+          </div>
+          <div class="stamp-slot"><div class="stencil crimson sm" id="s5a"><span class="deck">EPIC FAIL</span></div></div>
+        </section>
+
+        <!-- 06 · and the winner is -->
+        <section class="scene" id="s6">
+          <div class="art" id="art6"></div>
+          <div class="copy">
+            <div class="kicker" id="s6k">THE WINNER</div>
+            <div class="stencil" id="s6a"><span class="deck">AND THE WINNER IS…</span></div>
+            <div class="sub" id="s6s">(it is not him)</div>
+          </div>
+        </section>
+
+        <!-- 07 · the judge -->
+        <section class="scene" id="s7">
+          <div class="art" id="art7"></div>
+          <div class="copy">
+            <div class="kicker" id="s7k">COSMIC APPEAL</div>
+            <div class="stencil" id="s7a"><span class="deck">THE JUDGE</span></div>
+            <div class="stencil gold" id="s7b"><span class="deck">HAS SPOKEN</span></div>
+          </div>
+        </section>
+
+        <!-- 08 · the verdict -->
+        <section class="scene" id="s8">
+          <div class="art" id="art8"></div>
+          <div class="copy">
+            <div class="kicker" id="s8k">CASE CLOSED</div>
+            <div class="num" id="s8n">0.0</div>
+            <div class="stencil crimson sm" id="s8a"><span class="deck">VERDICT: FAIL</span></div>
+            <div class="sub sm" id="s8s">hero licence revoked</div>
+          </div>
+        </section>
+
+        <!-- 09 · cta -->
+        <section class="scene cta" id="s9">
+          <div class="art" id="art9"></div>
+          <div class="copy">
+            <div class="mark" id="ctaMark"></div>
+            <div class="stencil gold" id="ctaMain"><span class="deck">हीरो अब भी हीरो है?</span></div>
+            <div class="handle" id="ctaHandle">@rahasyasutrastudio</div>
+            <div class="sub" id="ctaSub">NEW FAIL EVERY DAY</div>
+            <div class="pill" id="ctaPill">SUBSCRIBE</div>
+            <div class="hairline rule" id="ctaRule"></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="dust" id="dust"></div>
+      <div class="grain" id="grain"></div>
+      <div class="vignette"></div>
+
+      <header class="hud" id="hud">
+        <div class="mark"><span class="dot"></span>FAIL FACTORY</div>
+        <div class="counter"><b id="sceneNum">01</b> / 09</div>
+      </header>
+
+      <div class="progress"><span id="barFill"></span></div>
+      <div id="boot" style="position: absolute; inset: 0; background: #0a0a0a; opacity: 0; z-index: 40; pointer-events: none"></div>
+    </div>
+
+    <script src="../../brand/kit.js"></script>
+    <script src="art.js"></script>
+    <script>
+      const B = window.Brand;
+      const A = window.Art;
+      const clamp = B.clamp;
+      const lerp = B.lerp;
+
+      /* one hard cut every 4–6 s; the reel is silent, so the picture owns the beat */
+      const WIN = [
+        { id: "s1", start: 0.0, duration: 4.0 },
+        { id: "s2", start: 4.0, duration: 5.0 },
+        { id: "s3", start: 9.0, duration: 5.5 },
+        { id: "s4", start: 14.5, duration: 5.5 },
+        { id: "s5", start: 20.0, duration: 6.0 },
+        { id: "s6", start: 26.0, duration: 5.5 },
+        { id: "s7", start: 31.5, duration: 5.5 },
+        { id: "s8", start: 37.0, duration: 5.0 },
+        { id: "s9", start: 42.0, duration: 6.0 },
+      ];
+      const DURATION = 48;
+      window.TIMING = { duration: DURATION, fps: 30, scenes: WIN };
+      const T = window.TIMING;
+
+      const camera = document.getElementById("camera");
+      const hud = document.getElementById("hud");
+      const barFill = document.getElementById("barFill");
+      const grain = document.getElementById("grain");
+      const sceneNum = document.getElementById("sceneNum");
+      const boot = document.getElementById("boot");
+      const scorch = document.getElementById("scorch");
+      const updateDust = B.dust(document.getElementById("dust"), 22, 9);
+
+      const HERO = "../../assets/superhero/";
+
+      /* ---------- 01 · halo hero ---------- */
+      const a1 = document.getElementById("art1");
+      const halo = A.rays({ count: 30, opacity: 0.13, spin: 2.1 });
+      const mand1 = B.mandala({ size: 1600, petals: 28 });
+      mand1.style.cssText =
+        "position:absolute;left:50%;top:44%;width:1600px;height:1600px;margin-left:-800px;margin-top:-800px;opacity:0.22";
+      const hero1 = A.portrait(HERO + "pose-hero.png", { w: 1000, mask: "oval" });
+      hero1.node.style.top = "49%";
+      a1.append(mand1, halo.node, hero1.node);
+
+      /* ---------- 02 · the villain ---------- */
+      const a2 = document.getElementById("art2");
+      const halft2 = A.halftone({ w: 1080, h: 1400, color: "#e8560e", step: 40 });
+      halft2.node.style.top = "42%";
+      halft2.node.style.opacity = "0.10";
+      const vill = A.portrait(HERO + "villain.png", { w: 1180, mask: "tall" });
+      vill.node.style.top = "47%";
+      const SFX2 = A.sfx("BWAHAHA", { x: "30%", y: "27%", size: 96, rot: -8, at: 1.0, color: "#e8560e" });
+      a2.append(halft2.node, vill.node, SFX2.node);
+
+      /* ---------- 03 · the punch ---------- */
+      const a3 = document.getElementById("art3");
+      const impact = A.shock({ at: 1.7, dur: 0.6, color: "#f5f5f0", flashColor: "#e8560e" });
+      const burst3 = A.burst({ at: 1.72, left: "54%", top: "44%", color: "#f5f5f0", fill: "rgba(232,86,14,0.12)", width: 6 });
+      const burst3b = A.burst({ at: 1.84, left: "54%", top: "44%", color: "#e8560e", fill: "rgba(245,245,240,0.04)", spikes: 9, dir: -1, width: 4 });
+      const rubble3 = A.rubble({ at: 1.7, count: 24 });
+      const hero3 = A.portrait(HERO + "pose-punch.png", { w: 1120, mask: "tall", pos: "50% 38%", origin: "50% 34%" });
+      const puffs3 = A.puffs({ at: 1.7, count: 4, spread: 640 });
+      puffs3.node.style.top = "58%";
+      impact.ring.style.left = "54%";
+      impact.ring.style.top = "46%";
+      a3.append(burst3b.node, burst3.node, impact.ring, rubble3.node, hero3.node, puffs3.node, impact.flash);
+      const SFX3 = A.sfx("KRAASH!", { x: "62%", y: "27%", size: 122, rot: -8, at: 1.78 });
+      a3.appendChild(SFX3.node);
+
+      /* ---------- 04 · floating head ---------- */
+      const a4 = document.getElementById("art4");
+      const mand4 = B.mandala({ size: 1700, petals: 26 });
+      mand4.style.cssText =
+        "position:absolute;left:50%;top:50%;width:1700px;height:1700px;margin-left:-850px;margin-top:-850px;opacity:0.16";
+      const body = A.portrait(HERO + "villain.png", { w: 1060, mask: "tall", alpha: 0.45, filter: "brightness(0.55) saturate(0.7)" });
+      body.node.style.top = "52%";
+      const head = A.portrait(HERO + "villain.png", { w: 760, h: 860, mask: "circle", frame: { scale: 1.9, fx: 0.5, fy: 0.145 }, filter: "brightness(1.5) contrast(1.12)" });
+      head.node.style.top = "54%";
+      
+      const puffs4 = A.puffs({ at: 0.55, count: 5, spread: 300 });
+      puffs4.node.style.top = "38%";
+      const glow4 = A.div(null, {
+        position: "absolute",
+        left: "50%",
+        top: "44%",
+        width: "700px",
+        height: "620px",
+        marginLeft: "-350px",
+        marginTop: "-350px",
+        borderRadius: "50%",
+        background: "radial-gradient(circle, rgba(212,175,55,0.28), rgba(212,175,55,0.08) 45%, transparent 70%)",
+        opacity: "0",
+      });
+      a4.append(mand4, body.node, glow4, puffs4.node, head.node);
+      const SFX4 = A.sfx("POP!", { x: "70%", y: "26%", size: 118, rot: 7, at: 0.6, color: "#e8560e" });
+      a4.appendChild(SFX4.node);
+
+      /* ---------- 05 · rank board ---------- */
+      const a5 = document.getElementById("art5");
+      const board = A.board([
+        { num: "04", label: "CAPE STUCK IN DOOR", tag: "MILD", color: "#d4af37" },
+        { num: "03", label: "PUNCHED A WALL", tag: "RUBBLE", color: "#d4af37" },
+        { num: "02", label: "LANDED ON CAPE", tag: "SAD", color: "#d4af37" },
+        { num: "01", label: "NOTHING LOADED", tag: "TBD", color: "#e50914", h: 168 },
+      ]);
+      board.node.style.top = "318px";
+      const rubble5 = A.rubble({ at: 4.1, count: 12 });
+      const hero5 = A.portrait(HERO + "pose-hero.png", { w: 300, mask: "oval" });
+      hero5.node.style.top = "1235px";
+      const puffs5 = A.puffs({ at: 4.1, count: 4, spread: 300 });
+      puffs5.node.style.top = "1270px";
+      puffs5.node.style.left = "24%";
+      a5.append(rubble5.node, board.node, hero5.node, puffs5.node);
+      const SFX5 = A.sfx("BONK!", { x: "30%", y: "63%", size: 96, rot: 6, at: 4.12, color: "#e8560e" });
+      a5.appendChild(SFX5.node);
+
+      /* ---------- 06 · face close-up ---------- */
+      const a6 = document.getElementById("art6");
+      const face = A.portrait(HERO + "pose-hero.png", { w: 940, h: 940, mask: "circle", pos: "50% 12%" });
+      face.node.style.top = "52%";
+      const contender = A.portrait(HERO + "villain.png", { w: 470, mask: "tall" });
+      contender.node.style.top = "44%";
+      contender.node.style.marginLeft = "300px";
+      const sweat6 = A.sweat({ at: 0.6, count: 5, x: 38, y: 30 });
+      a6.append(face.node, contender.node, sweat6.node);
+      const SFX6 = A.sfx("HMM…", { x: "72%", y: "30%", size: 104, rot: -6, at: 1.1, color: "#d4af37" });
+      a6.appendChild(SFX6.node);
+
+      /* ---------- 07 · the judge ---------- */
+      const a7 = document.getElementById("art7");
+      const mand7 = B.mandala({ size: 1900, petals: 32 });
+      mand7.style.cssText =
+        "position:absolute;left:50%;top:46%;width:1900px;height:1900px;margin-left:-950px;margin-top:-950px;opacity:0.3";
+      const rays7 = A.rays({ count: 34, opacity: 0.08, spin: -0.8, color: "#d4af37" });
+      const judge = A.portrait(HERO + "judge.png", { w: 1180, mask: "tall" });
+      judge.node.style.top = "45%";
+      a7.append(mand7, rays7.node, judge.node);
+      const SFX7 = A.sfx("DING!", { x: "80%", y: "36%", size: 104, rot: 8, at: 1.9, color: "#d4af37" });
+      a7.appendChild(SFX7.node);
+
+      /* ---------- 08 · verdict card ---------- */
+      const a8 = document.getElementById("art8");
+      const halft8 = A.halftone({ w: 1080, h: 1200, color: "#e50914", step: 46 });
+      halft8.node.style.top = "38%";
+      halft8.node.style.opacity = "0.07";
+      const crack8 = A.crack(
+        [
+          [540, 380],
+          [612, 520],
+          [520, 640],
+          [640, 780],
+          [470, 900],
+          [590, 1040],
+          [430, 1180],
+        ],
+        { at: 0.9, dur: 0.6 }
+      );
+      a8.append(halft8.node, crack8.node);
+      const stamp8 = document.getElementById("s8a");
+      const num8 = document.getElementById("s8n");
+
+      /* ---------- 09 · cta ---------- */
+      const a9 = document.getElementById("art9");
+      const ctaMark = document.getElementById("ctaMark");
+      ctaMark.appendChild(B.chakra({ size: 250 }));
+      const ctachakra = B.chakra({ size: 1500 });
+      ctachakra.style.cssText =
+        "position:absolute;left:50%;top:42%;width:1500px;height:1500px;margin-left:-750px;margin-top:-750px;opacity:0.14";
+      a9.append(ctachakra);
+
+      /* ---------- scene table ---------- */
+      const ids = WIN.map((s) => s.id);
+      const scenes = WIN.map((data, i) => {
+        const el = document.getElementById(data.id);
+        return {
+          ...data,
+          el,
+          art: document.getElementById(`art${i + 1}`),
+          copy: Array.from(el.querySelectorAll(".kicker, .stencil, .sub, .num, .handle, .pill")),
+        };
+      });
+
+      /* camera shake: only on a cut, a reveal or a hit, never continuous */
+      const HITS = [
+        { at: 4.0, amp: 7, decay: 0.11, rot: 0.18, seed: 2 },
+        { at: 9.0, amp: 7, decay: 0.1, rot: 0.2, seed: 3 },
+        { at: 10.75, amp: 20, decay: 0.13, rot: 0.5, seed: 4 },
+        { at: 14.5, amp: 8, decay: 0.1, rot: 0.22, seed: 5 },
+        { at: 15.05, amp: 10, decay: 0.12, rot: 0.3, seed: 6 },
+        { at: 20.0, amp: 8, decay: 0.1, rot: 0.2, seed: 7 },
+        { at: 23.55, amp: 12, decay: 0.12, rot: 0.34, seed: 8 },
+        { at: 26.0, amp: 6, decay: 0.1, rot: 0.16, seed: 9 },
+        { at: 31.5, amp: 13, decay: 0.12, rot: 0.36, seed: 10 },
+        { at: 33.4, amp: 7, decay: 0.1, rot: 0.2, seed: 11 },
+        { at: 37.0, amp: 8, decay: 0.1, rot: 0.2, seed: 12 },
+        { at: 37.3, amp: 11, decay: 0.14, rot: 0.32, seed: 13 },
+        { at: 40.3, amp: 14, decay: 0.12, rot: 0.38, seed: 14 },
+        { at: 42.0, amp: 7, decay: 0.1, rot: 0.18, seed: 15 },
+      ];
+
+      const pop = (node, at) => {
+        /* overshoot entrance — the genre's wink, never used on the house reels */
+        const k = B.easeOutExpo(clamp(at));
+        node.style.opacity = String(clamp(at * 4));
+        const s = lerp(0.82, 1, k) + Math.sin(clamp(at) * Math.PI) * 0.06;
+        node.style.transform = `scale(${s.toFixed(3)}) translate3d(0, ${(26 * (1 - k)).toFixed(1)}px, 0)`;
+      };
+
+      function seek(time) {
+        const t = clamp(time, 0, DURATION);
+
+        const s = B.shake(t, HITS);
+        const punchZoom = 1 + 0.045 * clamp((t - 10.75) / 0.18) * (1 - clamp((t - 10.75) / 0.7)) * 1.0;
+        camera.style.transform = `translate3d(${s.x.toFixed(2)}px, ${s.y.toFixed(2)}px, 0) rotate(${s.rot.toFixed(3)}deg) scale(${(1.02 * punchZoom).toFixed(4)})`;
+
+        /* scene fades: the incoming card is already live under the cut */
+        scenes.forEach((scene, i) => {
+          const local = t - scene.start;
+          const p = clamp(local / scene.duration);
+          const fadeIn = clamp((local + 0.3) / 0.3);
+          const fadeOut = i === scenes.length - 1 ? 1 : clamp((scene.duration - local) / 0.22);
+          scene.el.style.opacity = String(clamp(Math.min(fadeIn, fadeOut)));
+          if (local > -0.35 && local < scene.duration + 0.2) {
+            scene.art.style.transform = `translate3d(0, ${(-14 * p).toFixed(2)}px, 0) scale(${(1.02 + 0.05 * p).toFixed(4)})`;
+          }
+          if (local > -0.02 && local < scene.duration) sceneNum.textContent = String(i + 1).padStart(2, "0");
+        });
+
+        /* ---------- 01 ---------- */
+        if (t >= -0.35 && t < 4.3) {
+          const l = t;
+          const k = B.easeOutCubic(clamp(l / 2.2));
+          mand1.style.transform = `rotate(${(l * 3.4).toFixed(2)}deg)`;
+          mand1.style.opacity = String(0.05 + 0.17 * k);
+          halo.node.style.transform = `rotate(${(l * 6.5).toFixed(2)}deg) scale(${(0.9 + 0.16 * k).toFixed(3)})`;
+          halo.node.style.opacity = String(0.55 + 0.45 * k);
+          hero1.node.style.transform = `scale(${(1.04 + 0.05 * clamp(l / 4)).toFixed(3)})`;
+          B.enter(document.getElementById("s1k"), l, 0.12, { rise: 20, dur: 0.5 });
+          pop(document.getElementById("s1a"), (l - 0.28) / 0.5);
+          pop(document.getElementById("s1b"), (l - 0.62) / 0.55);
+          B.enter(document.getElementById("s1s"), l, 1.5, { rise: 22, dur: 0.55 });
+        }
+
+        /* ---------- 02 ---------- */
+        if (t >= 3.65 && t < 9.3) {
+          const l = t - 4;
+          const walk = lerp(-120, 0, B.easeInOutCubic(clamp(l / 2.4)));
+          vill.node.style.transform = `translate3d(${(walk * 1.2).toFixed(1)}px, 0, 0) scale(${(1.06 + 0.03 * clamp(l / 5)).toFixed(3)})`;
+          halft2.node.style.transform = `translate3d(${(-walk * 0.4).toFixed(1)}px, 0, 0)`;
+          const sk = B.easeOutCubic(clamp((l - 0.3) / 0.9));
+          scorch.style.width = `${(620 * sk).toFixed(1)}px`;
+          scorch.style.marginLeft = `${(-310 * sk).toFixed(1)}px`;
+          scorch.style.opacity = String(sk * (1 - 0.35 * clamp((l - 3) / 1.5)));
+          B.enter(document.getElementById("s2k"), l, 0.15, { rise: 20, dur: 0.5 });
+          pop(document.getElementById("s2a"), (l - 0.35) / 0.5);
+          pop(document.getElementById("s2b"), (l - 0.72) / 0.55);
+          B.enter(document.getElementById("s2s"), l, 1.7, { rise: 22, dur: 0.55 });
+          SFX2.update(l);
+        }
+
+        /* ---------- 03 ---------- */
+        if (t >= 8.65 && t < 14.8) {
+          const l = t - 9;
+          const lunge = B.easeInOutCubic(clamp((l - 0.35) / 1.35));
+          hero3.node.style.transform = `translate3d(${lerp(-240, 30, lunge).toFixed(1)}px, ${lerp(90, 0, lunge).toFixed(1)}px, 0) rotate(${lerp(-8, 0, lunge).toFixed(2)}deg)`;
+          /* the fist drives into the lens on the hit — zoom lives on the img so
+             the feathered mask stays exactly where it was drawn */
+          const drive = clamp((l - 1.55) / 0.9);
+          hero3.img.style.transform = `scale(${(1 + 0.16 * B.easeOutCubic(drive)).toFixed(3)})`;
+          impact.update(l);
+          burst3.update(l);
+          burst3b.update(l);
+          rubble3.update(l);
+          puffs3.update(l);
+          SFX3.update(l);
+          B.enter(document.getElementById("s3k"), l, 0.3, { rise: 20, dur: 0.5 });
+          pop(document.getElementById("s3a"), (l - 0.55) / 0.5);
+          B.enter(document.getElementById("s3s"), l, 2.5, { rise: 22, dur: 0.55 });
+        }
+
+        /* ---------- 04 ---------- */
+        if (t >= 14.15 && t < 20.3) {
+          const l = t - 14.5;
+          mand4.style.transform = `rotate(${(-l * 3).toFixed(2)}deg)`;
+          const out = B.easeOutExpo(clamp((l - 0.45) / 0.7));
+          body.node.style.opacity = String(0.45 * (1 - out));
+          body.node.style.transform = `translate3d(0, ${(34 * out).toFixed(1)}px, 0) scale(${(1 + 0.03 * out).toFixed(3)})`;
+          const up = B.easeOutExpo(clamp((l - 0.55) / 1.15));
+          const bob = Math.sin((l - 1.3) * 2.3) * 16 * clamp((l - 1.3) / 1.2);
+          const spin = Math.sin((l - 1.3) * 1.5) * 10 * clamp((l - 1.3) / 1.4);
+          head.node.style.opacity = String(clamp((l - 0.55) / 0.16));
+          head.node.style.transform = `translate3d(0, ${(-30 - 120 * up + bob).toFixed(1)}px, 0) rotate(${(spin + 7 * Math.sin(l * 10) * (1 - up)).toFixed(2)}deg) scale(${lerp(0.9, 1.05, up).toFixed(3)})`;
+          glow4.style.opacity = String(clamp((l - 0.55) / 0.5) * 0.85);
+          glow4.style.transform = `translate3d(0, ${(-30 - 120 * up).toFixed(1)}px, 0) scale(${(0.8 + 0.35 * B.easeOutCubic(clamp((l - 0.55) / 1.2))).toFixed(3)})`;
+          puffs4.update(l);
+          SFX4.update(l);
+          B.enter(document.getElementById("s4k"), l, 0.2, { rise: 20, dur: 0.5 });
+          pop(document.getElementById("s4a"), (l - 0.6) / 0.5);
+          pop(document.getElementById("s4b"), (l - 1.5) / 0.5);
+          B.enter(document.getElementById("s4s"), l, 2.6, { rise: 22, dur: 0.55 });
+        }
+
+        /* ---------- 05 ---------- */
+        if (t >= 19.65 && t < 26.3) {
+          const l = t - 20;
+          board.plates.forEach((pl, i) => {
+            if (i === 3) return; /* the last plate is driven below */
+            const k = B.clamp((l - (0.3 + i * 0.5)) / 0.34);
+            const drop = 1 - B.easeOutExpo(k);
+            pl.plate.style.opacity = String(clamp(k * 3));
+            pl.plate.style.transform = `translate3d(0, ${(-520 * drop).toFixed(1)}px, 0) rotate(${((i % 2 ? 1 : -1) * 4 * drop).toFixed(2)}deg)`;
+          });
+          /* 01 plate drops last, then takes the hit */
+          const k1 = B.clamp((l - 2.1) / 0.34);
+          const drop1 = 1 - B.easeOutExpo(k1);
+          const smash = clamp((l - 3.5) / 0.1);
+          board.plates[3].plate.style.opacity = String(clamp(k1 * 3));
+          board.plates[3].plate.style.transform = `translate3d(${(-34 * smash).toFixed(1)}px, ${(-520 * drop1 + 16 * smash).toFixed(1)}px, 0) rotate(${(-9 * smash).toFixed(2)}deg)`;
+          /* the hero runs in from the left and eats the last plate */
+          const launch = B.easeOutExpo(clamp((l - 2.55) / 0.85));
+          hero5.node.style.opacity = String(clamp((l - 2.5) / 0.15));
+          hero5.node.style.transform = `translate3d(${lerp(-620, -290, launch).toFixed(1)}px, ${(lerp(90, 0, launch) + 16 * Math.sin(l * 14) * (1 - launch)).toFixed(1)}px, 0) rotate(${(lerp(-22, 0, launch) + 9 * smash).toFixed(2)}deg) scale(${lerp(1.18, 1, launch).toFixed(3)})`;
+          rubble5.update(l);
+          puffs5.update(l);
+          SFX5.update(l);
+          document.getElementById("s5k").style.opacity = String(clamp((l - 0.3) / 0.4));
+          const st = clamp((l - 4.15) / 0.18);
+          const stamp = document.getElementById("s5a");
+          stamp.style.opacity = String(clamp(st * 4));
+          stamp.style.transform = `rotate(-9deg) scale(${lerp(1.7, 1, B.easeOutExpo(st)).toFixed(3)})`;
+        }
+
+        /* ---------- 06 ---------- */
+        if (t >= 25.65 && t < 31.8) {
+          const l = t - 26;
+          const zoom = 1 + 0.16 * B.easeInOutCubic(clamp(l / 5.5));
+          const twitch = Math.sin(l * 3.1) * 2.6 * Math.pow(clamp((l - 1.2) / 1), 1.4);
+          face.img.style.transform = `scale(${(zoom * 1.06).toFixed(3)})`;
+          face.node.style.transform = `translate3d(${(Math.sin(l * 0.8) * 7).toFixed(1)}px, ${twitch.toFixed(1)}px, 0) rotate(${(twitch * 0.35).toFixed(2)}deg)`;
+          const ck = B.easeOutExpo(clamp((l - 1.1) / 1.2));
+          contender.node.style.opacity = String(clamp((l - 1.1) / 0.3) * 0.95);
+          contender.node.style.transform = `translate3d(${lerp(160, 0, ck).toFixed(1)}px, ${(-10 * ck).toFixed(1)}px, 0) rotate(${lerp(6, 0, ck).toFixed(2)}deg)`;
+          sweat6.update(l);
+          SFX6.update(l);
+          B.enter(document.getElementById("s6k"), l, 0.15, { rise: 20, dur: 0.5 });
+          pop(document.getElementById("s6a"), (l - 0.45) / 0.5);
+          B.enter(document.getElementById("s6s"), l, 2.1, { rise: 22, dur: 0.55 });
+        }
+
+        /* ---------- 07 ---------- */
+        if (t >= 31.15 && t < 37.3) {
+          const l = t - 31.5;
+          const k = B.easeOutCubic(clamp((l - 0.2) / 2.2));
+          mand7.style.transform = `rotate(${(l * 4.2).toFixed(2)}deg) scale(${(0.92 + 0.1 * k).toFixed(3)})`;
+          mand7.style.opacity = String(0.08 + 0.26 * k);
+          rays7.node.style.transform = `rotate(${(-l * 4.5).toFixed(2)}deg) scale(${(0.95 + 0.12 * k).toFixed(3)})`;
+          rays7.node.style.opacity = String(0.4 + 0.6 * k);
+          judge.node.style.transform = `translate3d(0, ${(-70 * (1 - B.easeOutExpo(clamp((l - 0.15) / 1.6)))).toFixed(1)}px, 0)`;
+          judge.img.style.transform = `scale(${(1 + 0.05 * clamp(l / 5.5)).toFixed(3)})`;
+          SFX7.update(l);
+          B.enter(document.getElementById("s7k"), l, 0.3, { rise: 20, dur: 0.5 });
+          pop(document.getElementById("s7a"), (l - 0.85) / 0.5);
+          pop(document.getElementById("s7b"), (l - 1.35) / 0.55);
+        }
+
+        /* ---------- 08 ---------- */
+        if (t >= 36.65 && t < 42.3) {
+          const l = t - 37;
+          halft8.node.style.transform = `scale(${(1.02 + 0.06 * clamp(l / 5)).toFixed(3)}) rotate(${(l * 1.2).toFixed(2)}deg)`;
+          crack8.update(l);
+          B.enter(document.getElementById("s8k"), l, 0.3, { rise: 20, dur: 0.5 });
+          const nk = B.easeOutExpo(clamp((l - 0.5) / 1.4));
+          num8.textContent = nk < 0.999 ? (5.4 * (1 - nk)).toFixed(1) : "0.0";
+          num8.style.opacity = String(clamp((l - 0.4) / 0.3));
+          num8.style.transform = `scale(${(1 + 0.04 * Math.sin(l * 8) * (1 - nk)).toFixed(3)})`;
+          num8.style.color = nk > 0.985 ? "#e50914" : "#d4af37";
+          const st = clamp((l - 1.05) / 0.2);
+          stamp8.style.opacity = String(clamp(st * 4));
+          stamp8.style.transform = `rotate(-7deg) scale(${lerp(1.9, 1, B.easeOutExpo(st)).toFixed(3)})`;
+          B.enter(document.getElementById("s8s"), l, 2.2, { rise: 22, dur: 0.55 });
+        }
+
+        /* ---------- 09 ---------- */
+        if (t >= 41.65) {
+          const l = t - 42;
+          ctachakra.style.transform = `rotate(${(l * 46).toFixed(2)}deg) scale(${(0.94 + 0.05 * clamp(l / 6)).toFixed(3)})`;
+          ctachakra.style.opacity = String(0.06 + 0.1 * B.easeOutCubic(clamp(l / 1.6)));
+          const nm = document.getElementById("ctaMain");
+          const nk = B.easeOutExpo(clamp((l - 0.55) / 0.6));
+          nm.style.opacity = String(nk);
+          nm.style.transform = `translate3d(0, ${(30 * (1 - nk)).toFixed(1)}px, 0) scale(${lerp(0.9, 1, nk).toFixed(3)})`;
+          B.enter(document.getElementById("ctaHandle"), l, 1.15, { rise: 18, dur: 0.5 });
+          B.enter(document.getElementById("ctaSub"), l, 1.45, { rise: 18, dur: 0.5 });
+          const pk = clamp((l - 1.95) / 0.3);
+          const pill = document.getElementById("ctaPill");
+          pill.style.opacity = String(clamp(pk * 3));
+          pill.style.transform = `scale(${(lerp(0.8, 1, B.easeOutExpo(pk)) * (1 + 0.03 * Math.sin(l * 4) * pk)).toFixed(3)})`;
+          B.grow(document.getElementById("ctaRule"), l, 2.4, { width: 300, dur: 0.8 });
+        }
+
+        updateDust(t);
+        const step = Math.round(t * 30);
+        grain.style.transform = `translate(${-(step * 17) % 120}px, ${-(step * 29) % 120}px)`;
+        hud.style.opacity = String(clamp((t - 0.25) / 0.5) * 0.9);
+        barFill.style.width = `${((t / DURATION) * 100).toFixed(2)}%`;
+        boot.style.opacity = String(clamp((t - 47.45) / 0.35));
+      }
+
+      window.seek = seek;
+      window.READY = Promise.all([
+        document.fonts.ready,
+        ...Array.from(document.images).map((img) => (img.decode ? img.decode().catch(() => null) : null)),
+      ]).then(() => {
+        seek(0);
+        return true;
+      });
+
+      seek(0);
+    </script>
+  </body>
+</html>

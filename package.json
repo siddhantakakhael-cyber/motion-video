@@ -9,7 +9,10 @@
     "render": "node scripts/render.mjs videos/barbarik",
     "build": "npm run voice && npm run render",
     "poster": "node scripts/poster.mjs videos/barbarik",
-    "get-voice": "node scripts/get-voice.mjs"
+    "get-voice": "node scripts/get-voice.mjs",
+    "render:fail": "node scripts/render.mjs videos/superhero-fail",
+    "sfx:fail": "node scripts/sfx.mjs videos/superhero-fail",
+    "check": "node scripts/check.mjs"
   },
   "devDependencies": {
     "@ffmpeg-installer/ffmpeg": "^1.1.0",

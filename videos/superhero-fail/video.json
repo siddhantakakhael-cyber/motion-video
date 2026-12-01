@@ -1,0 +1,10 @@
+{
+  "title": "क्या हीरो अब भी हीरो है? — Superhero Fail Factory (48s)",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "audio": "audio/sfx.wav",
+  "out": "out/superhero-fail.mp4",
+  "crf": 23,
+  "maxrate": "8M"
+}

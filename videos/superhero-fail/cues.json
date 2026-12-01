@@ -1,0 +1,42 @@
+{
+  "duration": 48,
+  "bed": 0.6,
+  "cues": [
+    { "type": "thump", "at": 0.0, "amp": 0.75 },
+    { "type": "rise", "at": 0.4, "dur": 1.1, "amp": 0.12 },
+
+    { "type": "thump", "at": 4.0, "amp": 0.9 },
+    { "type": "whoosh", "at": 3.7, "dur": 0.6, "amp": 0.34, "from": 300, "to": 2200 },
+
+    { "type": "thump", "at": 9.0, "amp": 0.8 },
+    { "type": "boom", "at": 10.75, "amp": 1.0 },
+
+    { "type": "thump", "at": 14.5, "amp": 0.85 },
+    { "type": "boing", "at": 15.05, "amp": 0.5 },
+    { "type": "whoosh", "at": 14.6, "dur": 0.5, "amp": 0.26, "from": 700, "to": 2600 },
+
+    { "type": "thump", "at": 20.0, "amp": 0.85 },
+    { "type": "boing", "at": 20.34, "amp": 0.24, "len": 0.5 },
+    { "type": "thunk", "at": 20.85, "amp": 0.3, "f": 140 },
+    { "type": "thunk", "at": 21.35, "amp": 0.32, "f": 150 },
+    { "type": "thunk", "at": 21.85, "amp": 0.34, "f": 160 },
+    { "type": "whoosh", "at": 22.7, "dur": 1.0, "amp": 0.3, "from": 260, "to": 1800 },
+    { "type": "thunk", "at": 23.55, "amp": 0.6, "f": 96, "len": 0.5 },
+    { "type": "ding", "at": 24.7, "amp": 0.22, "base": 660, "len": 1.6 },
+
+    { "type": "thump", "at": 26.0, "amp": 0.75 },
+    { "type": "tick", "at": 26.1, "dur": 5.2, "amp": 0.14 },
+    { "type": "rise", "at": 29.4, "dur": 1.6, "amp": 0.13, "from": 240, "to": 1200 },
+
+    { "type": "thump", "at": 31.5, "amp": 1.0 },
+    { "type": "choir", "at": 31.5, "dur": 5.2, "amp": 0.26 },
+    { "type": "ding", "at": 33.4, "amp": 0.3, "base": 880 },
+    { "type": "ding", "at": 34.9, "amp": 0.2, "base": 1318 },
+
+    { "type": "buzzer", "at": 37.3, "dur": 1.0, "amp": 0.34 },
+    { "type": "boom", "at": 40.3, "amp": 0.7 },
+    { "type": "thump", "at": 42.0, "amp": 0.7 },
+    { "type": "ding", "at": 43.6, "amp": 0.38, "base": 784, "len": 3.4 },
+    { "type": "choir", "at": 43.6, "dur": 4.0, "amp": 0.16, "root": 196 }
+  ]
+}

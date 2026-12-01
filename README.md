@@ -15,6 +15,7 @@ camera shake · `@rahasyasutrastudio`
 
 | Video | Length | What it is |
 | --- | --- | --- |
+| [`superhero-fail`](videos/superhero-fail/out/superhero-fail.mp4) | 48.0 s | **Comic fail-anthology pilot** (genre test, not a house video): nine hard-cut beats — halo hero, villain walk-in, one punch, a floating head, a rank board that ends in an empty red `01`, a face close-up, a cosmic judge, `VERDICT: FAIL`, CTA. Gold/black comic cutouts on ink, Anton stencil copy, synthesised SFX instead of narration. Own motion contract in [`videos/superhero-fail/script.md`](videos/superhero-fail/script.md) — bounce, slang and a third flat colour are deliberate and stay in this folder. |
 | [`barbarik-vox`](videos/barbarik-vox/out/barbarik-vox.mp4) | 55.0 s | **Vox-style explainer.** Five acts, fixed windows (7 / 20 / 34 / 46 / 55 s), pure SVG: chakra, battlefield grid, three locking arrows, gold flash, moon on the cliff, split-screen emblems, particle reveal. Hindi VO. |
 | [`brand-ident`](videos/brand-ident/out/brand-ident.mp4) | 6.0 s | Channel ident: chakra spin, crimson hit, `रहस्य सूत्र` lockup, handle, tagline. |
 | [`barbarik`](videos/barbarik) | 56.8 s | First cut (photo-led, pre-brand). Kept for reference only — not a template. |
@@ -47,6 +48,8 @@ npm run voice  -- videos/<slug> # Hindi narration (Piper, eSpeak fallback) + sco
 npm run render -- videos/<slug> # frames → H.264 High / yuv420p / bt709 / AAC
 npm run poster -- videos/<slug> 3.2 docs/still.png
 node scripts/score.mjs out.wav 6.0 1.2 4.4   # music only (idents, no narration)
+node scripts/sfx.mjs videos/superhero-fail    # comic SFX + score from cues.json
+node scripts/check.mjs videos/<slug> out/preview 1.2 9.4   # contact-sheet stills
 node scripts/get-voice.mjs videos/<slug> hi_IN-pratham-medium   # Piper Hindi voice → videos/<slug>/voices/
 ```
 
@@ -62,7 +65,9 @@ brand.md            brand intake
 MOTION.md           the motion contract
 CLAUDE.md           read-first rule for agents
 brand/              the kit: tokens, SVG primitives, logo
-assets/fonts/       Noto Sans Devanagari + Inter (woff2, self-hosted)
+assets/fonts/       Noto Sans Devanagari + Inter + Anton (woff2, self-hosted)
+assets/superhero/   gold-on-black comic cutouts for the fail reel
+
 scripts/            voice · render · score · poster · get-voice · lib/ambience (wind, rumble, crickets, bell, conch)
 videos/<slug>/      index.html (window.seek), art.js (vector builders), script.json, script.md, audio/, out/
 ```
